@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <h2>Edit Word</h2>
+
+  <form method="post">
+    <div class="mb-3">
+      <label class="form-label">Word</label>
+      <input class="form-control" type="text" value="{{ row[1] }}" disabled />
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Meaning</label>
+      <input name="meaning" class="form-control" type="text" value="{{ row[2] }}" />
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Understanding level</label>
+      <select name="level" class="form-select" style="max-width:200px">
+        <option value="hard" {% if level == 'hard' %}selected{% endif %}>Hard</option>
+        <option value="easy" {% if level == 'easy' %}selected{% endif %}>Easy</option>
+      </select>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Primary sentence</label>
+      <textarea name="primary_sentence" class="form-control" rows="2">{{ row[3] }}</textarea>
+    </div>
+
+    <div id="extra-sentences">
+      <label class="form-label">Extra sentences</label>
+      {% for s in sents %}
+        <div class="mb-2">
+          <textarea name="sentence" class="form-control" rows="2">{{ s }}</textarea>
+        </div>
+      {% endfor %}
+      {% if not sents %}
+        <div class="mb-2">
+          <textarea name="sentence" class="form-control" rows="2"></textarea>
+        </div>
+      {% endif %}
+    </div>
+
+    <div class="mb-3">
+      <button type="button" id="add-sentence" class="btn btn-sm btn-outline-secondary">+ Add sentence</button>
+    </div>
+
+    <div>
+      <button class="btn btn-primary">Save</button>
+      <a class="btn btn-outline-secondary" href="{{ url_for('view_all') }}">Cancel</a>
+    </div>
+  </form>
+
+  <script>
+    document.getElementById('add-sentence').addEventListener('click', function(){
+      var container = document.getElementById('extra-sentences');
+      var div = document.createElement('div');
+      div.className = 'mb-2';
+      div.innerHTML = '<textarea name="sentence" class="form-control" rows="2"></textarea>';
+      container.appendChild(div);
+    });
+  </script>
+
+{% endblock %}

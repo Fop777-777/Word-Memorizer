@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <div class="card">
+    <div class="card-body">
+      <h2 class="card-title">Add Word</h2>
+      <form method="post">
+        <div class="mb-3">
+          <label class="form-label">Word</label>
+          <input class="form-control" name="word" />
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Meaning</label>
+          <input class="form-control" name="meaning" />
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Sentences</label>
+          <div id="sentences">
+            <input class="form-control mb-2" name="sentence" />
+          </div>
+          <button type="button" id="add-sentence" class="btn btn-sm btn-outline-secondary">+ Add sentence</button>
+        </div>
+        <button type="submit" class="btn btn-primary">Add</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('add-sentence').addEventListener('click', function(){
+      var div = document.getElementById('sentences');
+      var inp = document.createElement('input');
+      inp.name = 'sentence';
+      inp.className = 'form-control mb-2';
+      div.appendChild(inp);
+    });
+  </script>
+{% endblock %}
